@@ -1,0 +1,21 @@
+{
+  "swarm": "wind-farm-8-drones",
+  "default_latency_ms": 2.5,
+  "default_bandwidth_B_per_ms": 25000.0,
+  "drones": [
+    { "id": "drone_0", "speed": 1.6 },
+    { "id": "drone_1", "speed": 1.4 },
+    { "id": "drone_2", "speed": 1.2 },
+    { "id": "drone_3", "speed": 1.0 },
+    { "id": "drone_4", "speed": 1.5 },
+    { "id": "drone_5", "speed": 0.9 },
+    { "id": "drone_6", "speed": 1.1 },
+    { "id": "drone_7", "speed": 0.8 }
+  ],
+  "links": [
+    { "from": "drone_0", "to": "drone_1", "latency_ms": 1.5, "bandwidth_B_per_ms": 40000.0 },
+    { "from": "drone_0", "to": "drone_4", "latency_ms": 1.8, "bandwidth_B_per_ms": 35000.0 },
+    { "from": "drone_2", "to": "drone_5", "latency_ms": 4.2, "bandwidth_B_per_ms": 15000.0 },
+    { "from": "drone_3", "to": "drone_7", "latency_ms": 5.0, "bandwidth_B_per_ms": 12000.0 }
+  ]
+}

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package swarm.proto;
+
+// Protocol Buffers schema for coordinator <-> drone plan and report messages
+// (PC_Design.pdf Section 1 & Section 4).
+
+message TaskMessage {
+  int32 task_index = 1;
+  string task_id = 2;
+  double cost_ms = 3;
+  double scheduled_start_ms = 4;
+  double scheduled_finish_ms = 5;
+}
+
+message EdgeMessage {
+  int32 edge_id = 1;
+  int32 from_task_index = 2;
+  int32 to_task_index = 3;
+  int32 peer_rank = 4;
+  double bytes = 5;
+  double link_latency_ms = 6;
+  double link_bandwidth_b_per_ms = 7;
+}
+
+message DronePlan {
+  int32 epoch = 1;
+  int32 drone_id = 2;
+  double drone_speed = 3;
+  double time_scale = 4;
+  repeated TaskMessage tasks = 5;
+  repeated EdgeMessage incoming_edges = 6;
+  repeated EdgeMessage outgoing_edges = 7;
+}
+
+message TaskExecutionReport {
+  int32 epoch = 1;
+  int32 task_index = 2;
+  int32 drone_id = 3;
+  double start_ms = 4;
+  double finish_ms = 5;
+}
+
+message DroneReportBatch {
+  int32 epoch = 1;
+  int32 drone_id = 2;
+  repeated TaskExecutionReport reports = 3;
+}

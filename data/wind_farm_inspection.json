@@ -1,0 +1,44 @@
+{
+  "workflow": "wind-farm inspection",
+  "tasks": [
+    { "id": "capture_T0", "cost_ms": 8, "depends_on": [] },
+    { "id": "preprocess_T0", "cost_ms": 12, "depends_on": [ { "task": "capture_T0", "bytes": 40000 } ] },
+    { "id": "detect_T0_b0", "cost_ms": 20, "depends_on": [ { "task": "preprocess_T0", "bytes": 25000 } ] },
+    { "id": "detect_T0_b1", "cost_ms": 18, "depends_on": [ { "task": "preprocess_T0", "bytes": 25000 } ] },
+    { "id": "detect_T0_b2", "cost_ms": 22, "depends_on": [ { "task": "preprocess_T0", "bytes": 25000 } ] },
+
+    { "id": "capture_T1", "cost_ms": 9, "depends_on": [] },
+    { "id": "preprocess_T1", "cost_ms": 11, "depends_on": [ { "task": "capture_T1", "bytes": 40000 } ] },
+    { "id": "detect_T1_b0", "cost_ms": 19, "depends_on": [ { "task": "preprocess_T1", "bytes": 25000 } ] },
+    { "id": "detect_T1_b1", "cost_ms": 21, "depends_on": [ { "task": "preprocess_T1", "bytes": 25000 } ] },
+    { "id": "detect_T1_b2", "cost_ms": 17, "depends_on": [ { "task": "preprocess_T1", "bytes": 25000 } ] },
+
+    { "id": "capture_T2", "cost_ms": 8, "depends_on": [] },
+    { "id": "preprocess_T2", "cost_ms": 13, "depends_on": [ { "task": "capture_T2", "bytes": 42000 } ] },
+    { "id": "detect_T2_b0", "cost_ms": 24, "depends_on": [ { "task": "preprocess_T2", "bytes": 26000 } ] },
+    { "id": "detect_T2_b1", "cost_ms": 20, "depends_on": [ { "task": "preprocess_T2", "bytes": 26000 } ] },
+    { "id": "detect_T2_b2", "cost_ms": 18, "depends_on": [ { "task": "preprocess_T2", "bytes": 26000 } ] },
+
+    { "id": "capture_T3", "cost_ms": 10, "depends_on": [] },
+    { "id": "preprocess_T3", "cost_ms": 12, "depends_on": [ { "task": "capture_T3", "bytes": 38000 } ] },
+    { "id": "detect_T3_b0", "cost_ms": 19, "depends_on": [ { "task": "preprocess_T3", "bytes": 24000 } ] },
+    { "id": "detect_T3_b1", "cost_ms": 23, "depends_on": [ { "task": "preprocess_T3", "bytes": 24000 } ] },
+    { "id": "detect_T3_b2", "cost_ms": 20, "depends_on": [ { "task": "preprocess_T3", "bytes": 24000 } ] },
+
+    { "id": "aggregate", "cost_ms": 7, "depends_on": [
+      { "task": "detect_T0_b0", "bytes": 6000 },
+      { "task": "detect_T0_b1", "bytes": 6000 },
+      { "task": "detect_T0_b2", "bytes": 6000 },
+      { "task": "detect_T1_b0", "bytes": 6000 },
+      { "task": "detect_T1_b1", "bytes": 6000 },
+      { "task": "detect_T1_b2", "bytes": 6000 },
+      { "task": "detect_T2_b0", "bytes": 6000 },
+      { "task": "detect_T2_b1", "bytes": 6000 },
+      { "task": "detect_T2_b2", "bytes": 6000 },
+      { "task": "detect_T3_b0", "bytes": 6000 },
+      { "task": "detect_T3_b1", "bytes": 6000 },
+      { "task": "detect_T3_b2", "bytes": 6000 }
+    ] },
+    { "id": "report", "cost_ms": 3, "depends_on": [ { "task": "aggregate", "bytes": 1000 } ] }
+  ]
+}
